@@ -120,7 +120,7 @@ To give another stage real data: set the matching `estado` on the records in `pr
 
 Adding a stage still means touching the tab, the nav mega-menu and drawer groups on all seven pages, and the footer.
 
-**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **111 records** from the "Proyectos Activados Presentados Proteverde" sheet (7-oct-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
+**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **116 records** from the "Proyectos Activados Presentados Proteverde" sheet (1-dec-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
 
 **Pagination.** The table paints one page at a time. `#pjPager` (markup in `proyectos.html`, styles in CSS section 56, logic in the same `app.js` IIFE as the table) is a three-zone bar: how many pages on the left, the numbered buttons in the middle, the page size on the right.
 
@@ -138,27 +138,35 @@ Figures repeated outside the data file must be kept in sync with it by hand. The
 
 | where | currently |
 |---|---|
-| `proyectos.html` `.pj-stats` (`data-pj`) | 111 / 763.195 / $1,77 billones / 22 |
-| `index.html` `.credenciales` (`data-cifra`) | 111 projects, 22 departments |
-| `index.html` hero `.hf-tx` (`data-cifra`) | 111 projects |
-| `proyectos.html` `<meta name="description">` | 111 projects, $1,7 billones |
+| `proyectos.html` `.pj-stats` (`data-pj`) | 116 / 780.070 / $1,79 billones / 22 |
+| `index.html` `.credenciales` (`data-cifra`) | 116 projects, 22 departments |
+| `index.html` hero `.hf-tx` (`data-cifra`) | 116 projects |
+| `proyectos.html` `<meta name="description">` **and its `og:` and `twitter:` copies** | 116 projects, $1,79 billones |
+| `js/i18n.js` `DIC` | the `"$1,79 billones"` key |
 | `js/i18n.js` `DIC` | the `"$1,77 billones"` key | Recompute with:
 
 ```powershell
 node -e "global.window={};require('./js/proyectos-data.js');var p=window.PROYECTOS;console.log(p.length, p.reduce((a,b)=>a+(b.ben||0),0), p.reduce((a,b)=>a+(b.val||0),0))"
 ```
 
-Every cut of this sheet has arrived with the same handful of defects, and the site cleans them in `proyectos-data.js` rather than reproducing them. For the 7-oct-2026 cut:
+Every cut of this sheet has arrived with the same handful of defects, and the site cleans them in `proyectos-data.js` rather than reproducing them. For the 1-dec-2026 cut:
 
-- Its TOTAL row (404.420 / 1.590.235.295.547) does **not** sum every row. The site publishes the honest full sum instead.
-- Row 92 is blank and the last row repeats the number 112, so the 112 data lines are renumbered 1–111 after one removal.
-- Against the 28-sep cut this one changes only three things: the Piedecuesta wastewater plant moves to `Aprobados` and rises to $52.373.728.632, the Santiago de Tolú drug-prevention project rises to $2.511.310.750, and one record is new — the nationwide **entrepreneurship strategy for female heads of household** (1.000 beneficiaries, $2.500.000.000, `Aprobados`), which is what `mujeres.html` is built around. Row numbers shifted because the sheet groups the approved ones first.
-- The Chaparral market-hall project is listed **twice**, identically, at rows 2 and 52 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857). Only one is published.
-- Department and municipality are swapped in four rows, and one row has no department at all. Four more name a department in the project title that contradicts the department column (Boyacá, Boyacá, Magdalena, Norte de Santander); the title wins.
-- Spelling in the source is inconsistent (`PLAN MESTRO`, `MPLEMENTACION`, `Eduactiva`, `HIDIRCA`, `Granadas`, `Sopetran`, `Puerto Escindido`, `OCRHOMA`). Names are published corrected.
+- The sheet numbers 118 rows, **row 94 is blank**, so there are 117 data lines. The Chaparral market hall is listed **twice, identically**, at rows 2 and 54 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857); only one is published, which leaves **116 records**, renumbered 1–116.
+- Its TOTAL row (403.495 / 1.592.631.214.214) still does **not** sum every row. The honest sum of all 117 data lines is 834.879 / 1.807.803.018.410, so the sheet's total is short by **431.384 beneficiaries and $215.171.804.196**. The site publishes its own sum of what it actually shows: 780.070 / 1.793.703.396.553.
+- Department and municipality are swapped in four rows (12 Piedecuesta/Santander, 19 Guacarí/Valle del Cauca, 45 Orito/Putumayo, 48 El Charco/Nariño), and **row 49 has no department at all**; its title names Nariño.
+- Four rows name a department in the title that contradicts the column, and **the title wins**: rows 24 and 25 say Boyacá against Cundinamarca, row 56 says Magdalena against Cesar, row 78 says Norte de Santander against Santander.
+- Spelling in the source is inconsistent (`PLAN MESTRO`, `MPLEMENTACION`, `Eduactiva`, `HIDIRCA`, `Granadas`, `Sopetran`, `Puerto Escindido`, `OCRHOMA`, `CORODOBA`, `Bajairá`). Names are published corrected.
+- Row 1's sector reads `Transporte e Infraestructura Vial Rural`; it is published as `Transporte e Infraestructura Vial` so the filter does not gain a near-duplicate option.
+- Row 3's municipality cell is **truncated in the source** mid-parenthesis (`… Telembí (Barbacoas, Magüí`). It is published as the six municipalities that are legible. Worth asking the Corporation for the full list.
 - Two pairs of rows share a name but differ in beneficiaries (the Beltrán tomato project, 622 and 1.291; the Acacías fish-farming project, 410 and 810). They are separate registrations and both stay.
 
-Two figures in this cut look like copy-paste slips in the source rather than real numbers, and are published as they came: Santa Rosalía's sewer plan carries the same value as the Chaparral market hall ($14.099.621.857), and its beneficiaries went from 400 to 2.400. Worth raising with the Corporation before the next cut.
+**What changed against the 7-oct cut:** six projects entered, all of them **approved**, and one left. Approved went from 9 to 15.
+
+- New: the Caracolí placa huella in Antioquia (685 beneficiaries, $17.173.421.291), the digital schooling programme for the Pacífico Nariñense (12.740, $4.109.959.388) and the international gastronomy event in Villavicencio (1.600, $2.000.000.000).
+- The Cupica balso forestry project **split into three approved phases** of 150 hectares each ($11.646.646.118 + $11.250.727.450 + $11.250.727.450) where the previous cut carried it as a single `Registrado/Presentado` row of $33.800.000.000. **The GEA ally card still describes it as "150 hectáreas"**, which is right for each phase but no longer the whole contract.
+- Nothing else moved: no record changed state, department or figures.
+
+Two figures from the previous cut are still published as they came, because the source repeats them: Santa Rosalía's sewer plan carries the same value as the Chaparral market hall ($14.099.621.857), and its beneficiaries read 2.400. Worth raising with the Corporation.
 
 **Project submission page** (`presentar-proyecto.html`) — in order: three `.paso` cards, one per **official phase** (`#como`), the nine-step **official diagram** (`#flujo`), six `.doc` download cards pointing at `docs/formatos/` (`#formatos`), an eleven-item `.acord` guide to the official form (`#guia`), an FAQ accordion and the contact form.
 
@@ -182,13 +190,22 @@ Its `<select>`s use the generic `.field select` rule added for this page, which 
 
 **Alliance cards** (`alianzas.html#alianzas`) — `.allies-grid` is a 3-column grid (2 cols ≤900px, 1 col ≤540px) of `.ally` anchors: `.ally-tag` → `.ally-logo` (fixed 92px framed box; pick a `lg-w`/`lg-m`/`lg-bid`/`lg-t`/`lg-s` size class) → `.ally-name` → `.ally-role` → `.ally-link`.
 
-It holds **ten** entities in one list: the cooperation and institutional allies, Waycard as the technology partner, and the organisations that actually deliver the approved projects (from the "Relación proyectos por empresas ejecutoras" sheet). They were two separate sections once, which meant Ingeambiental and 360 Group appeared twice on the same page; now each entity appears once and `.ally-tag` says which it is, with `.es-ejec` turning the tag green for anyone who delivers.
+It holds **nine** entities in one list: the cooperation and institutional allies, Waycard as the technology partner, and the organisations that actually deliver the approved projects (from the "Relación proyectos por empresas ejecutoras" sheet). They were two separate sections once, which meant Ingeambiental and 360 Group appeared twice on the same page; now each entity appears once and `.ally-tag` says which it is, with `.es-ejec` turning the tag green for anyone who delivers.
 
-Ten is not a multiple of three, so the orphan in the last row is centred by `:nth-last-child(1):nth-child(3n+1){grid-column:2}` rather than left hanging. Keep that rule in mind when the count changes.
+**Nine fills three rows of three exactly**, so the orphan rule `:nth-last-child(1):nth-child(3n+1){grid-column:2}` does not fire at the moment. It is still there and still needed: the count has moved four times already, and the first time it lands on 10, 13 or 16 the last row gets a lone card again.
 
-**The list has been swapped twice, and the count has stayed at ten each time.** Black Embassy ONG came out on 27-oct-2026 and Waycard took its slot; on 19-nov-2026 the Corporation asked for the reverse trade, so **Proyectos 360 Group came out and Black Embassy went back in**. Its logo, `img/asset-73784ad43a.png`, was recovered from commit `34bac31` rather than re-sourced. `img/proyectos-360.png` is deleted but lives in the history at the same commit, so if 360 returns, `git checkout 34bac31 -- img/proyectos-360.png` brings it back.
+**Black Embassy ONG has been added and removed twice; it is out again.** It came out on 27-oct-2026 when Waycard took its slot, went back in on 19-nov-2026 when Proyectos 360 Group came out, and came out again on 1-dec-2026, this time with nothing replacing it, which is what took the grid from ten cards to nine.
 
-**Black Embassy sits at position five, not at the end.** The grid is ordered allies first, deliverers after: Banco Mundial, BID, Minambiente, Waycard and Black Embassy carry the plain and `Alianza tecnológica` tags, and everything from Ingeambiental down carries `.es-ejec`. Dropping a new ally at the bottom would break that reading.
+Both logos survive in the history, so either entity can return without re-sourcing artwork:
+
+```powershell
+git checkout 34bac31 -- img/asset-73784ad43a.png   # Black Embassy
+git checkout 34bac31 -- img/proyectos-360.png      # Proyectos 360 Group
+```
+
+The card markup for each is in that commit's `alianzas.html` too. Before putting one back, check the grid count: the orphan rule below is what keeps the last row from looking broken.
+
+**The grid is ordered allies first, deliverers after.** Banco Mundial, BID, Minambiente and Waycard carry the plain and `Alianza tecnológica` tags; everything from Ingeambiental down carries `.es-ejec`. Dropping a new ally at the bottom would break that reading, so a non-delivering ally goes in just after Waycard.
 
 **Removing 360 took a delivery-sheet entity off the page.** It was tagged `Aliada y ejecutora` and the card credited it with preventive health in Atlántico and phase II of the Chaparral market hall. Those two jobs are now shown on the portfolio page only. If the Corporation wants every executor represented again, this is the row that is missing.
 

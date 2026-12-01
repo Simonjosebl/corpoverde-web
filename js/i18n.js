@@ -31,9 +31,6 @@
   "ONG – Colombia":"NGO – Colombia",
   "Idioma / Language":"Language / Idioma",
   "Alianza tecnológica":"Technology partner",
-  "Black Embassy ONG":"Black Embassy NGO",
-  "Fundación Embajada Internacional Afrodescendiente":"International Afro-descendant Embassy Foundation",
-  "Organización aliada":"Partner organization",
   "Waycard":"Waycard",
   "Billetera digital con tarjeta, aplicación gratuita para Android y iOS":"Digital wallet with a card, a free app for Android and iOS",
   "Ver la alianza":"See the partnership",
@@ -770,7 +767,7 @@
   "CEO y representante legal":"CEO and legal representative",
   "Trabajo":"Work",
   "qué":"what",
-  "$1,77 billones":"$1.77 trillion",
+  "$1,79 billones":"$1.79 trillion",
   " billones":" trillion",
   "billones":"trillion",
 
