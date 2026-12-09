@@ -120,7 +120,7 @@ To give another stage real data: set the matching `estado` on the records in `pr
 
 Adding a stage still means touching the tab, the nav mega-menu and drawer groups on all seven pages, and the footer.
 
-**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **116 records** from the "Proyectos Activados Presentados Proteverde" sheet (9-dec-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
+**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **115 records** from the "Proyectos Activados Presentados Proteverde" sheet (9-dec-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
 
 **Pagination.** The table paints one page at a time. `#pjPager` (markup in `proyectos.html`, styles in CSS section 56, logic in the same `app.js` IIFE as the table) is a three-zone bar: how many pages on the left, the numbered buttons in the middle, the page size on the right.
 
@@ -138,11 +138,11 @@ Figures repeated outside the data file must be kept in sync with it by hand. The
 
 | where | currently |
 |---|---|
-| `proyectos.html` `.pj-stats` (`data-pj`) | 116 / 780.070 / $1,79 billones / 22 |
-| `index.html` `.credenciales` (`data-cifra`) | 116 projects, 22 departments |
-| `index.html` hero `.hf-tx` (`data-cifra`) | 116 projects |
-| `proyectos.html` `<meta name="description">` **and its `og:` and `twitter:` copies** | 116 projects, $1,79 billones |
-| `js/i18n.js` `DIC` | the `"$1,79 billones"` key |
+| `proyectos.html` `.pj-stats` (`data-pj`) | 115 / 725.261 / $1,78 billones / 22 |
+| `index.html` `.credenciales` (`data-cifra`) | 115 projects, 22 departments |
+| `index.html` hero `.hf-tx` (`data-cifra`) | 115 projects |
+| `proyectos.html` `<meta name="description">` **and its `og:` and `twitter:` copies** | 115 projects, $1,78 billones |
+| `js/i18n.js` `DIC` | the `"$1,78 billones"` key |
 
 Recompute with:
 
@@ -152,7 +152,7 @@ node -e "global.window={};require('./js/proyectos-data.js');var p=window.PROYECT
 
 Every cut of this sheet has arrived with the same handful of defects, and the site cleans them in `proyectos-data.js` rather than reproducing them. For the 9-dec-2026 cut:
 
-- The sheet numbers 117 rows and this time **none of them is blank**, so there are 117 data lines. The Chaparral market hall is listed **twice, identically**, at rows 13 and 14 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857); only one is published, which leaves **116 records**, renumbered 1–116.
+- The sheet numbers 117 rows and this time **none of them is blank**, so there are 117 data lines. The Chaparral market hall is listed **twice, identically**, at rows 13 and 14 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857), and on 9-dec-2026 **the Corporation asked for it to come out altogether** (see below), so neither copy is published. That leaves **115 records**, renumbered 1–115.
 - Its TOTAL row (661.054 / 1.788.571.278.146) still does **not** sum every row. The honest sum of all 117 data lines is 834.879 / 1.807.940.878.166, so the sheet's total is short by **173.825 beneficiaries and $19.369.600.020**. That gap has narrowed a lot against the previous cut, where it was 431.384 and $215.171.804.196, but it is still a gap. The site publishes its own sum of what it actually shows: 780.070 / 1.793.841.256.309.
 - Department and municipality are swapped in four rows (19 Piedecuesta/Santander, 92 El Charco/Nariño, 93 Guacarí/Valle del Cauca, 103 Orito/Putumayo), and **row 117 has no department at all**; its title names Nariño.
 - Four rows name a department in the title that contradicts the column, and **the title wins**: row 62 says Magdalena against Cesar, rows 86 and 87 say Boyacá against Cundinamarca, row 105 says Norte de Santander against Santander.
@@ -172,7 +172,11 @@ Every cut of this sheet has arrived with the same handful of defects, and the si
 
 Two figures from the previous cut are still published as they came, because the source repeats them: Santa Rosalía's sewer plan carries the same value as the Chaparral market hall ($14.099.621.857), and its beneficiaries read 2.400. Worth raising with the Corporation.
 
-Because the four published totals did not move (116 / 780.070 / $1,79 billones / 22), **this cut needed no edit to any of the five hand-kept figure locations above** — the investment rounds to the same $1,79 billones. Check them anyway on the next cut; that will not usually be the case.
+The cut itself moved none of the four published totals, but **the Corporation then asked for one project to be withdrawn**, which moved three of them.
+
+**Chaparral market hall, withdrawn 9-dec-2026.** "Construcción Fase II Plaza de Mercado Darío Echandía del Municipio de Chaparral, Tolima" (Tolima / Chaparral, `Aprobados`, 54.809 beneficiaries, $14.099.621.857) is **not published**, on the Corporation's instruction. It is the row the sheet has duplicated in every cut, so it keeps arriving; the header comment of `proyectos-data.js` says to drop it, and the reason it is gone is **not** the duplication.
+
+Withdrawing it took the published totals from 116 / 780.070 / $1,79 billones to **115 / 725.261 / $1,78 billones**, and approved from 14 to **13**. Departments stayed at 22: Tolima still has the Piedras sports ground and the Chaparral aqueduct, though it no longer has an approved project, so the `Aprobados` view went from 8 departments to 7. Nothing else on the site referenced the project — the ally card that used to credit phase II of this market hall belonged to 360 Group, which came off the page on 19-nov-2026. If it comes back, all five hand-kept figures above have to be redone.
 
 **Project submission page** (`presentar-proyecto.html`) — in order: three `.paso` cards, one per **official phase** (`#como`), the nine-step **official diagram** (`#flujo`), six `.doc` download cards pointing at `docs/formatos/` (`#formatos`), an eleven-item `.acord` guide to the official form (`#guia`), an FAQ accordion and the contact form.
 
@@ -284,7 +288,11 @@ Tres cosas que no se pueden relajar, porque cada una rompe la vista previa por s
 - **La imagen es JPEG, nunca WebP ni PNG grande.** `img/og-corpoverde.jpg`, 1200x630, 70 KB. WhatsApp deja de mostrarla por encima de unos 600 KB y degrada a miniatura cuadrada por debajo de 300x200.
 - **`og:image` va sin el `?v=`** del resto de los recursos, para que la URL sea estable. Si algún día se rediseña la tarjeta, **cambia el nombre del archivo** en vez de reaprovecharlo: WhatsApp y Facebook cachean por URL durante días.
 
-La tarjeta se construye en `scratchpad/og-corpoverde.html` con los tokens del sitio (fondo `--bosque`, la regla de degradado de los paneles oscuros, Bricolage para el nombre y Fraunces itálica para el lema) y se rasteriza con Chrome sin cabeza a 1200x630, luego `ffmpeg -q:v 4`. Va en horizontal, con el emblema a la izquierda, porque apilado el nombre queda ilegible en el ancho de la burbuja.
+**Desde el 9-dic-2026 la tarjeta es solo el emblema**, sin nombre ni lema: `img/og-cpv-emblema.jpg`, 1200x630, 119 KB. La Corporación pidió que al compartir el enlace volviera a salir el logo y nada más, como salía antes de que el emblema pasara a WebP. La anterior, `img/og-corpoverde.jpg` (el emblema a la izquierda y el nombre con el lema a la derecha), **se queda en el repositorio aunque ya no la apunte nadie**: WhatsApp y Facebook cachean por URL durante días y una caché viva que apunte a ella no debe dar 404.
+
+Se construye en `scratchpad/og-logo.html` con los tokens del sitio: el fondo exacto de `.sec-dark` (los dos degradados radiales sobre `--bosque`), la regla animada de 3px de `.sec-dark::before` congelada en el borde superior, y el emblema centrado a 470px con el halo de la sección 52 para que despegue del verde. **El emblema sale del master de 4096px** (`../corpoverde-backup-2026-08-30/CPV_LOGO_NUEVO-master-4096.png`), no de `img/logo.webp`, que a ese tamaño se vería blando. Se rasteriza con Chrome sin cabeza a 1200x630 con `--force-device-scale-factor=2` y se baja con `ffmpeg -vf scale=1200:630:flags=lanczos -q:v 3`.
+
+**Sigue siendo 1200x630 y no cuadrada** aunque lo que se vea sea un círculo. Es a propósito: 1200x630 es casi exactamente el 1,91:1 que WhatsApp y Facebook recortan, así que no recortan nada y el emblema nunca pierde el borde. Una imagen cuadrada se llevaría un tajo arriba y abajo.
 
 **Tras desplegar, la vista previa no cambia sola**: WhatsApp y Facebook guardan lo que cachearon. Para forzar que la vuelvan a leer, comparte el enlace con un parámetro cualquiera (`?x=1`) o pasa la URL por el depurador de Facebook.
 

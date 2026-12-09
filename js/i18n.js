@@ -767,7 +767,7 @@
   "CEO y representante legal":"CEO and legal representative",
   "Trabajo":"Work",
   "qué":"what",
-  "$1,79 billones":"$1.79 trillion",
+  "$1,78 billones":"$1.78 trillion",
   " billones":" trillion",
   "billones":"trillion",
 
