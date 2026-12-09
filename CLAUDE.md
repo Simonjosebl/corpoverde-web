@@ -120,7 +120,7 @@ To give another stage real data: set the matching `estado` on the records in `pr
 
 Adding a stage still means touching the tab, the nav mega-menu and drawer groups on all seven pages, and the footer.
 
-**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **116 records** from the "Proyectos Activados Presentados Proteverde" sheet (1-dec-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
+**Projects table** — `js/proyectos-data.js` assigns `window.PROYECTOS`: **116 records** from the "Proyectos Activados Presentados Proteverde" sheet (9-dec-2026 cut), with fields `n, nombre, dep, mun, sector, ben, val, estado`; `ben`/`val` may be `null`, rendered as `—`; `estado` is `"Aprobados"`, `"Estudio"` or `"Registrado/Presentado"` and is rendered as a `.pj-estado` chip (`.apr` / `.est` / `.reg`). It must be loaded **before** `app.js`. The renderer builds rows as an HTML string into `#pjBody` and supports search (`#pjSearch`), sector / department / municipality filters (`#pjSector`, `#pjDep`, `#pjMun`, options derived from the data) and the stage filter driven by the pipeline tabs and click-to-sort on `thead th[data-key]`. Rows go in via `innerHTML`, so every text field passes through the local `esc()` helper — keep it that way for any new field.
 
 **Pagination.** The table paints one page at a time. `#pjPager` (markup in `proyectos.html`, styles in CSS section 56, logic in the same `app.js` IIFE as the table) is a three-zone bar: how many pages on the left, the numbered buttons in the middle, the page size on the right.
 
@@ -143,30 +143,36 @@ Figures repeated outside the data file must be kept in sync with it by hand. The
 | `index.html` hero `.hf-tx` (`data-cifra`) | 116 projects |
 | `proyectos.html` `<meta name="description">` **and its `og:` and `twitter:` copies** | 116 projects, $1,79 billones |
 | `js/i18n.js` `DIC` | the `"$1,79 billones"` key |
-| `js/i18n.js` `DIC` | the `"$1,77 billones"` key | Recompute with:
+
+Recompute with:
 
 ```powershell
 node -e "global.window={};require('./js/proyectos-data.js');var p=window.PROYECTOS;console.log(p.length, p.reduce((a,b)=>a+(b.ben||0),0), p.reduce((a,b)=>a+(b.val||0),0))"
 ```
 
-Every cut of this sheet has arrived with the same handful of defects, and the site cleans them in `proyectos-data.js` rather than reproducing them. For the 1-dec-2026 cut:
+Every cut of this sheet has arrived with the same handful of defects, and the site cleans them in `proyectos-data.js` rather than reproducing them. For the 9-dec-2026 cut:
 
-- The sheet numbers 118 rows, **row 94 is blank**, so there are 117 data lines. The Chaparral market hall is listed **twice, identically**, at rows 2 and 54 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857); only one is published, which leaves **116 records**, renumbered 1–116.
-- Its TOTAL row (403.495 / 1.592.631.214.214) still does **not** sum every row. The honest sum of all 117 data lines is 834.879 / 1.807.803.018.410, so the sheet's total is short by **431.384 beneficiaries and $215.171.804.196**. The site publishes its own sum of what it actually shows: 780.070 / 1.793.703.396.553.
-- Department and municipality are swapped in four rows (12 Piedecuesta/Santander, 19 Guacarí/Valle del Cauca, 45 Orito/Putumayo, 48 El Charco/Nariño), and **row 49 has no department at all**; its title names Nariño.
-- Four rows name a department in the title that contradicts the column, and **the title wins**: rows 24 and 25 say Boyacá against Cundinamarca, row 56 says Magdalena against Cesar, row 78 says Norte de Santander against Santander.
-- Spelling in the source is inconsistent (`PLAN MESTRO`, `MPLEMENTACION`, `Eduactiva`, `HIDIRCA`, `Granadas`, `Sopetran`, `Puerto Escindido`, `OCRHOMA`, `CORODOBA`, `Bajairá`). Names are published corrected.
+- The sheet numbers 117 rows and this time **none of them is blank**, so there are 117 data lines. The Chaparral market hall is listed **twice, identically**, at rows 13 and 14 (`Aprobados`, 54.809 beneficiaries, $14.099.621.857); only one is published, which leaves **116 records**, renumbered 1–116.
+- Its TOTAL row (661.054 / 1.788.571.278.146) still does **not** sum every row. The honest sum of all 117 data lines is 834.879 / 1.807.940.878.166, so the sheet's total is short by **173.825 beneficiaries and $19.369.600.020**. That gap has narrowed a lot against the previous cut, where it was 431.384 and $215.171.804.196, but it is still a gap. The site publishes its own sum of what it actually shows: 780.070 / 1.793.841.256.309.
+- Department and municipality are swapped in four rows (19 Piedecuesta/Santander, 92 El Charco/Nariño, 93 Guacarí/Valle del Cauca, 103 Orito/Putumayo), and **row 117 has no department at all**; its title names Nariño.
+- Four rows name a department in the title that contradicts the column, and **the title wins**: row 62 says Magdalena against Cesar, rows 86 and 87 say Boyacá against Cundinamarca, row 105 says Norte de Santander against Santander.
+- Spelling in the source is inconsistent (`PLAN MESTRO`, `MPLEMENTACION`, `Eduactiva`, `HIDIRCA`, `Granadas`, `Sopetran`, `Puerto Escindido`, `OCRHOMA`, `CORODOBA`, `Bajairá`, `Nepomuceno` for San Juan de Nepomuceno). Names are published corrected.
 - Row 1's sector reads `Transporte e Infraestructura Vial Rural`; it is published as `Transporte e Infraestructura Vial` so the filter does not gain a near-duplicate option.
-- Row 3's municipality cell is **truncated in the source** mid-parenthesis (`… Telembí (Barbacoas, Magüí`). It is published as the six municipalities that are legible. Worth asking the Corporation for the full list.
+- Three values are written with US separators and a dollar sign (`$6,367,168,342` in row 87, `$6,268,571,179` in row 104, `$6,733,860,500` in row 112) while every other value uses Colombian ones. They parse to the same figures.
+- Row 11's municipality cell is **truncated in the source**, ending on `… Iscuandé, Telembí`. It is published as the six municipalities that are legible. Worth asking the Corporation for the full list.
 - Two pairs of rows share a name but differ in beneficiaries (the Beltrán tomato project, 622 and 1.291; the Acacías fish-farming project, 410 and 810). They are separate registrations and both stay.
 
-**What changed against the 7-oct cut:** six projects entered, all of them **approved**, and one left. Approved went from 9 to 15.
+**What changed against the 1-dec cut:** **no project entered and none left** — the count stays at 116 and the beneficiary total is identical at 780.070. What moved is three states and one value, so this is a revision of the same cut rather than a new intake.
 
-- New: the Caracolí placa huella in Antioquia (685 beneficiaries, $17.173.421.291), the digital schooling programme for the Pacífico Nariñense (12.740, $4.109.959.388) and the international gastronomy event in Villavicencio (1.600, $2.000.000.000).
-- The Cupica balso forestry project **split into three approved phases** of 150 hectares each ($11.646.646.118 + $11.250.727.450 + $11.250.727.450) where the previous cut carried it as a single `Registrado/Presentado` row of $33.800.000.000. **The GEA ally card still describes it as "150 hectáreas"**, which is right for each phase but no longer the whole contract.
-- Nothing else moved: no record changed state, department or figures.
+- **Up:** the ten electrochemical water-treatment platforms (PAEP) in La Guajira (1.600 beneficiaries, $4.172.500.000) went from `Registrado/Presentado` to **`Aprobados`**. Ingeambiental's ally card already credited it with that work, and its "Ver su proyecto" link now actually lands on it.
+- **Down:** the ecological restoration of the El Pirú and La Jui micro-basins in Córdoba (14.111, $30.000.000.000) went from `Aprobados` to **`Estudio`**, and the international gastronomy event in Villavicencio (1.600, $2.000.000.000) went from `Aprobados` to **`Registrado/Presentado`**. Both were promoted in the 1-dec cut and have been walked back.
+- **Approved therefore went from 15 to 14, and in study from 4 to 5.**
+- The Atlántico cardiovascular health programme is **repriced** from $12.050.641.440 to **$12.188.501.196** (+$137.859.756). Everything else keeps its figures.
+- The Cupica balso phases are now **50 hectares each**, not 150. The previous cut said 150 per phase; three phases of 50 make the 150 hectares the **GEA ally card** already quotes, so that card is correct again as a description of the whole contract. It was flagged here as wrong after the 1-dec cut; that flag is closed.
 
 Two figures from the previous cut are still published as they came, because the source repeats them: Santa Rosalía's sewer plan carries the same value as the Chaparral market hall ($14.099.621.857), and its beneficiaries read 2.400. Worth raising with the Corporation.
+
+Because the four published totals did not move (116 / 780.070 / $1,79 billones / 22), **this cut needed no edit to any of the five hand-kept figure locations above** — the investment rounds to the same $1,79 billones. Check them anyway on the next cut; that will not usually be the case.
 
 **Project submission page** (`presentar-proyecto.html`) — in order: three `.paso` cards, one per **official phase** (`#como`), the nine-step **official diagram** (`#flujo`), six `.doc` download cards pointing at `docs/formatos/` (`#formatos`), an eleven-item `.acord` guide to the official form (`#guia`), an FAQ accordion and the contact form.
 
